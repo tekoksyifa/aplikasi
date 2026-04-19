@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Bank Sampah RW</title>
+    <style>
+        /* ================= TEMA WARNA & VARIABEL ================= */
+        :root {
+            --primary-color: #27ae60;
+            --secondary-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --bg-color: #f4f9f5;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-muted: #7f8c8d;
+            --border-color: #dcdde1;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 8px 25px rgba(39, 174, 96, 0.15);
+        }
+
+        /* ================= RESET & DASAR ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #bdf0d4;
+            padding-bottom: 10px;
+        }
+
+        /* ================= KATALOG GRID ================= */
+        .katalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-color);
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            min-height: 45px;
+        }
+
+        .card-price {
+            background-color: #eafaf1;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 6px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* ================= FORMULIR ================= */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+        }
+
+        /* Form Dinamis (Multiple Item) */
+        .item-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: center;
+            background-color: #f8fcf9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #d1f2de;
+        }
+
+        .item-row > div {
+            flex: 1;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-primary:hover { background-color: #219a52; }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .btn-secondary:hover { background-color: #cccccc; }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 10px 15px;
+        }
+        .btn-danger:hover { background-color: #c0392b; }
+
+        /* ================= TABEL DASHBOARD ================= */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            white-space: nowrap;
+        }
+
+        tr:hover { background-color: #f8fdf9; }
+
+        .badge {
+            display: inline-block;
+            background-color: #eafaf1;
+            color: #1e8449;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin: 4px;
+            border: 1px solid #abebc6;
+        }
+
+        .total-rp {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        #notif {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Responsif untuk Mobile */
+        @media (max-width: 768px) {
+            .item-row { flex-direction: column; align-items: stretch; }
+            .btn-danger { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>♻️ Bank Sampah RW</h1>
+        <p>Aplikasi Pencatatan Setoran Sampah Terpadu Antar RT</p>
+    </header>
+
+    <div class="container">
+        
+        <section>
+            <h2>Katalog & Harga Sampah</h2>
+            <div class="katalog-grid" id="katalog-container"></div>
+        </section>
+
+        <section>
+            <h2>Formulir Setoran Sampah RT</h2>
+            <div id="notif">✅ Data setoran berhasil disimpan!</div>
+            
+            <form id="form-setoran">
+                <div class="form-group">
+                    <label for="pilihRT">Pilih RT Asal Setoran</label>
+                    <select id="pilihRT" required>
+                        <option value="" disabled selected>-- Pilih RT --</option>
+                        <option value="RT 01">RT 01</option>
+                        <option value="RT 02">RT 02</option>
+                        <option value="RT 03">RT 03</option>
+                        <option value="RT 04">RT 04</option>
+                        <option value="RT 05">RT 05</option>
+                        <option value="RT 06">RT 06</option>
+                        <option value="RT 07">RT 07</option>
+                        <option value="RT 08">RT 08</option>
+                        <option value="RT 09">RT 09</option>
+                        <option value="RT 10">RT 10</option>
+                        <option value="RT 11">RT 11</option>
+                        <option value="RT 12">RT 12</option>
+                        <option value="RT 13">RT 13</option>
+                    </select>
+                </div>
+
+                <div id="items-container">
+                    </div>
+
+                <button type="button" class="btn btn-secondary" onclick="tambahBarisSampah()">+ Tambah Jenis Sampah Lain</button>
+                <button type="submit" class="btn btn-primary">Simpan Data Setoran</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Dashboard Pendapatan per RT</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama RT</th>
+                            <th>Rincian Pendapatan per Jenis Sampah</th>
+                            <th>Total Keseluruhan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-dashboard">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: gray;">Belum ada data setoran.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- DATA HARGA & KATALOG SAMPAH ---
+        const dataSampah = [
+            { id: 'plastik', nama: 'Plastik', harga: 3000, img: 'https://placehold.co/400x300/2ecc71/fff?text=Plastik' },
+            { id: 'kardus', nama: 'Kardus', harga: 1200, img: 'https://placehold.co/400x300/e67e22/fff?text=Kardus' },
+            { id: 'galon', nama: 'Galon le minerale', harga: 2560, img: 'https://placehold.co/400x300/3498db/fff?text=Galon+Le+Minerale' },
+            { id: 'ember', nama: 'Ember hitam', harga: 560, img: 'https://placehold.co/400x300/34495e/fff?text=Ember+Hitam' },
+            { id: 'kertas', nama: 'Kertas putihan', harga: 1120, img: 'https://placehold.co/400x300/ecf0f1/333?text=Kertas+Putihan' },
+            { id: 'hdpe', nama: 'Botol Plastik HDPE (bekas shampoo)', harga: 1600, img: 'https://placehold.co/400x300/9b59b6/fff?text=Botol+HDPE' },
+            { id: 'gelas', nama: 'Gelas plastik', harga: 2480, img: 'https://placehold.co/400x300/00bcd4/fff?text=Gelas+Plastik' },
+            { id: 'kaleng', nama: 'Kaleng', harga: 1440, img: 'https://placehold.co/400x300/95a5a6/fff?text=Kaleng' }
+        ];
+
+        // Objek Global untuk menyimpan rekap data per RT
+        let rekapRT = {};
+
+        // --- FUNGSI FORMAT RUPIAH ---
+        const formatRp = (angka) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        };
+
+        // --- INISIALISASI KATALOG ---
+        function renderKatalog() {
+            const container = document.getElementById('katalog-container');
+            dataSampah.forEach(item => {
+                container.innerHTML += `
+                    <div class="card">
+                        <img src="${item.img}" alt="${item.nama}">
+                        <div class="card-content">
+                            <div class="card-title">${item.nama}</div>
+                            <div class="card-price">${formatRp(item.harga)} / Kg</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- FUNGSI MULTI INPUT FORM ---
+        function buatOpsiSampah() {
+            let options = '<option value="" disabled selected>-- Pilih Jenis --</option>';
+            dataSampah.forEach(s => {
+                options += `<option value="${s.id}">${s.nama} (${formatRp(s.harga)}/Kg)</option>`;
+            });
+            return options;
+        }
+
+        function tambahBarisSampah() {
+            const container = document.getElementById('items-container');
+            const row = document.createElement('div');
+            row.className = 'item-row';
+            row.innerHTML = `
+                <div>
+                    <label>Jenis Sampah</label>
+                    <select class="input-jenis" required>
+                        ${buatOpsiSampah()}
+                    </select>
+                </div>
+                <div>
+                    <label>Berat (Kg)</label>
+                    <input type="number" class="input-berat" step="0.01" min="0.1" placeholder="Contoh: 2.5" required>
+                </div>
+                <button type="button" class="btn btn-danger" onclick="hapusBaris(this)">Hapus</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function hapusBaris(btn) {
+            const baris = btn.parentElement;
+            // Cegah penghapusan jika hanya tersisa 1 baris
+            if(document.querySelectorAll('.item-row').length > 1) {
+                baris.remove();
+            } else {
+                alert("Minimal harus ada 1 jenis sampah yang disetor!");
+            }
+        }
+
+        // --- UPDATE DASHBOARD ---
+        function renderDashboard() {
+            const tbody = document.getElementById('tabel-dashboard');
+            tbody.innerHTML = ''; 
+
+            const daftarRT = Object.keys(rekapRT).sort();
+
+            if (daftarRT.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: gray;">Belum ada data setoran.</td></tr>`;
+                return;
+            }
+
+            daftarRT.forEach(rt => {
+                const data = rekapRT[rt];
+                let rincianHTML = '';
+
+                // Generate badge rincian
+                for (const [id, rp] of Object.entries(data.rincian)) {
+                    const nama = dataSampah.find(s => s.id === id).nama;
+                    rincianHTML += `<span class="badge">${nama}: ${formatRp(rp)}</span> `;
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="font-weight:bold;">${rt}</td>
+                        <td>${rincianHTML}</td>
+                        <td class="total-rp">${formatRp(data.total)}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- SUBMIT FORM ---
+        document.getElementById('form-setoran').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const rtDipilih = document.getElementById('pilihRT').value;
+            const barisItem = document.querySelectorAll('.item-row');
+
+            // Cek apakah RT sudah ada di sistem, jika belum buat struktur data baru
+            if (!rekapRT[rtDipilih]) {
+                rekapRT[rtDipilih] = { total: 0, rincian: {} };
+            }
+
+            // Looping setiap baris input sampah
+            barisItem.forEach(baris => {
+                const idSampah = baris.querySelector('.input-jenis').value;
+                const berat = parseFloat(baris.querySelector('.input-berat').value);
+                
+                const hargaPerKg = dataSampah.find(s => s.id === idSampah).harga;
+                const pendapatanItem = hargaPerKg * berat;
+
+                // Masukkan ke rekap rincian jenis sampah
+                if (!rekapRT[rtDipilih].rincian[idSampah]) {
+                    rekapRT[rtDipilih].rincian[idSampah] = 0;
+                }
+                
+                rekapRT[rtDipilih].rincian[idSampah] += pendapatanItem;
+                rekapRT[rtDipilih].total += pendapatanItem;
+            });
+
+            // Refresh tabel
+            renderDashboard();
+
+            // Tampilkan notifikasi
+            const notif = document.getElementById('notif');
+            notif.style.display = 'block';
+            setTimeout(() => { notif.style.display = 'none'; }, 3000);
+
+            // Reset Form ke kondisi awal (1 baris saja)
+            this.reset();
+            document.getElementById('items-container').innerHTML = '';
+            tambahBarisSampah();
+        });
+
+        // --- JALANKAN SAAT HALAMAN DIMUAT ---
+        renderKatalog();
+        tambahBarisSampah(); // Munculkan 1 baris input default
+
+    </script>
+</body>
+</html>
